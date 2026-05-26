@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Vector database (too large)
+backend/app/vectorstore/
+backend/app/faiss_index/
+
+# Uploaded notes (personal data)
+backend/app/data/
+
+# ngrok
+ngrok.exe
+*.zip

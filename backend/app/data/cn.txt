@@ -1,0 +1,749 @@
+Computer Networks (CN)
+
+What is a Computer Network?
+A computer network is a collection of interconnected devices (computers, servers, routers, switches) that can communicate and share resources with each other. Networks enable data exchange, resource sharing, and communication between devices regardless of their physical location. Examples include the Internet, Local Area Networks (LANs), Wide Area Networks (WANs), and wireless networks.
+
+Goals of Computer Networks:
+- Resource Sharing: Share hardware (printers, scanners), software, and data
+- Communication: Enable email, messaging, video conferencing
+- Reliability: Provide alternative paths if one fails
+- Cost Reduction: Share expensive resources among users
+- Scalability: Easy to add new devices
+- Performance: Distribute workload across multiple computers
+
+Types of Computer Networks:
+
+1. Personal Area Network (PAN):
+   - Smallest network covering personal space (few meters)
+   - Connects personal devices (smartphone, laptop, smartwatch)
+   - Examples: Bluetooth connections, USB connections
+   - Range: Up to 10 meters
+
+2. Local Area Network (LAN):
+   - Covers small geographic area (building, campus)
+   - High speed, low latency
+   - Owned by single organization
+   - Examples: Office network, home network, school computer lab
+   - Technologies: Ethernet, Wi-Fi
+   - Range: Up to few kilometers
+
+3. Metropolitan Area Network (MAN):
+   - Covers city or metropolitan area
+   - Connects multiple LANs
+   - Larger than LAN, smaller than WAN
+   - Examples: Cable TV network, city-wide Wi-Fi
+   - Range: Up to 50 kilometers
+
+4. Wide Area Network (WAN):
+   - Covers large geographic area (country, continent, world)
+   - Connects multiple LANs and MANs
+   - Lower speed than LAN due to distance
+   - Examples: Internet, corporate networks across cities
+   - Technologies: MPLS, leased lines, satellite
+   - Range: Unlimited (global)
+
+Network Topologies:
+- Bus: All devices connected to single cable (simple, cheap, single point of failure)
+- Star: All devices connected to central hub/switch (easy to manage, hub is single point of failure)
+- Ring: Devices connected in circular fashion (equal access, failure breaks ring)
+- Mesh: Every device connected to every other device (highly reliable, expensive)
+- Tree: Hierarchical structure combining bus and star (scalable, complex)
+- Hybrid: Combination of two or more topologies
+
+Network Devices:
+- Hub: Broadcasts data to all ports (Layer 1 device, creates collisions)
+- Switch: Forwards data only to intended port (Layer 2 device, uses MAC addresses)
+- Router: Connects different networks and routes packets (Layer 3 device, uses IP addresses)
+- Bridge: Connects two LAN segments (Layer 2 device, reduces collisions)
+- Gateway: Connects networks using different protocols (operates at all layers)
+- Modem: Converts digital to analog signals and vice versa
+- Firewall: Filters network traffic for security
+
+Transmission Media:
+Guided Media (Wired):
+- Twisted Pair Cable: Copper wires twisted together (Ethernet, telephone)
+- Coaxial Cable: Central conductor with insulation and shield (cable TV, older Ethernet)
+- Fiber Optic Cable: Glass/plastic fibers transmit light signals (high speed, long distance, expensive)
+
+Unguided Media (Wireless):
+- Radio Waves: Long distance, penetrates walls (Wi-Fi, Bluetooth)
+- Microwaves: Line-of-sight, high frequency (satellite, cellular)
+- Infrared: Short range, line-of-sight (TV remotes, old laptops)
+
+OSI Model (Open Systems Interconnection Model)
+
+What is the OSI Model?
+The OSI model is a conceptual framework that standardizes network communication functions into seven distinct layers. It was developed by the International Organization for Standardization (ISO) in 1984. Each layer performs specific functions and communicates with layers directly above and below it. The OSI model helps understand how data flows through a network and troubleshoot network problems.
+
+Why OSI Model is Important:
+- Standardization: Provides common language for networking
+- Modularity: Each layer independent, changes don't affect others
+- Troubleshooting: Identify which layer has problem
+- Interoperability: Different vendors' products can work together
+- Learning Tool: Helps understand network communication systematically
+
+The Seven Layers of OSI Model:
+
+7. Application Layer (Layer 7):
+   - Topmost layer, closest to end user
+   - Provides network services directly to user applications
+   - Handles high-level protocols and user interface
+   - Functions: File transfer, email, web browsing, network virtual terminal
+   - Protocols: HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, DHCP, Telnet, SSH
+   - Example: Web browser requesting webpage from server
+   - Data Unit: Data/Message
+
+6. Presentation Layer (Layer 6):
+   - Translation layer between application and network formats
+   - Handles data representation, encryption, and compression
+   - Functions: Data translation, encryption/decryption, compression/decompression, character encoding
+   - Ensures data from sender's application layer readable by receiver's application layer
+   - Formats: JPEG, GIF, PNG, MPEG, ASCII, EBCDIC
+   - Encryption: SSL/TLS encryption happens here
+   - Data Unit: Data/Message
+
+5. Session Layer (Layer 5):
+   - Establishes, manages, and terminates sessions between applications
+   - Handles dialog control and synchronization
+   - Functions: Session establishment, session maintenance, session termination, synchronization
+   - Provides checkpointing and recovery (restart from checkpoint if failure)
+   - Dialog Control: Simplex (one-way), half-duplex (two-way but one at a time), full-duplex (two-way simultaneously)
+   - Protocols: NetBIOS, RPC (Remote Procedure Call), PPTP
+   - Data Unit: Data/Message
+
+4. Transport Layer (Layer 4):
+   - Provides reliable end-to-end data delivery
+   - Segments data from session layer and reassembles at destination
+   - Functions: Segmentation and reassembly, flow control, error control, connection management
+   - Two main protocols: TCP (reliable, connection-oriented) and UDP (unreliable, connectionless)
+   - Port numbers identify applications (0-65535)
+   - Error Detection: Checksum
+   - Flow Control: Sliding window protocol
+   - Data Unit: Segment (TCP) or Datagram (UDP)
+
+3. Network Layer (Layer 3):
+   - Handles routing and forwarding of packets across networks
+   - Provides logical addressing (IP addresses)
+   - Functions: Logical addressing, routing, path determination, packet forwarding, fragmentation
+   - Determines best path from source to destination
+   - Protocols: IP (IPv4, IPv6), ICMP, IGMP, ARP, RARP
+   - Devices: Routers, Layer 3 switches
+   - Routing Algorithms: Distance Vector, Link State, Path Vector
+   - Data Unit: Packet
+
+2. Data Link Layer (Layer 2):
+   - Provides node-to-node data transfer
+   - Handles physical addressing (MAC addresses)
+   - Functions: Framing, physical addressing, error detection, flow control, access control
+   - Two sublayers: LLC (Logical Link Control) and MAC (Media Access Control)
+   - Error Detection: CRC (Cyclic Redundancy Check), parity bits
+   - Flow Control: Stop-and-wait, sliding window
+   - Access Control: CSMA/CD (Ethernet), CSMA/CA (Wi-Fi), Token passing
+   - Protocols: Ethernet, Wi-Fi (802.11), PPP, HDLC, Frame Relay
+   - Devices: Switches, bridges, NICs
+   - Data Unit: Frame
+
+1. Physical Layer (Layer 1):
+   - Lowest layer, deals with physical connection
+   - Transmits raw bits over physical medium
+   - Functions: Bit transmission, physical topology, transmission mode, encoding
+   - Defines electrical, mechanical, and timing specifications
+   - Transmission Modes: Simplex, half-duplex, full-duplex
+   - Line Coding: NRZ, Manchester, Differential Manchester
+   - Devices: Hubs, repeaters, cables, connectors
+   - Standards: RS-232, USB, Ethernet physical layer (10BASE-T, 100BASE-TX)
+   - Data Unit: Bits
+
+How OSI Model Works:
+Sending Process (Top to Bottom):
+- Application Layer: User data created
+- Presentation Layer: Data formatted/encrypted/compressed
+- Session Layer: Session established
+- Transport Layer: Data segmented, port numbers added
+- Network Layer: IP addresses added, packets created
+- Data Link Layer: MAC addresses added, frames created
+- Physical Layer: Frames converted to bits and transmitted
+
+Receiving Process (Bottom to Top):
+- Physical Layer: Receives bits
+- Data Link Layer: Checks frame errors, extracts packet
+- Network Layer: Routes packet, extracts segment
+- Transport Layer: Reassembles segments, extracts data
+- Session Layer: Manages session
+- Presentation Layer: Decrypts/decompresses data
+- Application Layer: Delivers to application
+
+Encapsulation and Decapsulation:
+- Encapsulation: Adding headers (and trailers) at each layer while sending
+- Decapsulation: Removing headers (and trailers) at each layer while receiving
+- Each layer adds its own header with control information
+- Data becomes: Data → Segment → Packet → Frame → Bits
+
+TCP/IP Model (Internet Protocol Suite)
+
+What is TCP/IP Model?
+The TCP/IP model is a practical, four-layer network model used in the Internet and most modern networks. It was developed by the Department of Defense (DoD) in the 1970s. TCP/IP stands for Transmission Control Protocol/Internet Protocol. Unlike OSI's theoretical approach, TCP/IP was designed based on existing protocols and is implementation-oriented.
+
+Why TCP/IP Model:
+- Practical and widely used (Internet runs on TCP/IP)
+- Simpler than OSI (4 layers vs 7 layers)
+- Platform independent
+- Scalable for large networks
+- Open standard, not controlled by single organization
+
+The Four Layers of TCP/IP Model:
+
+4. Application Layer:
+   - Combines OSI's Application, Presentation, and Session layers
+   - Provides network services to user applications
+   - Handles high-level protocols, data formatting, and session management
+   - Protocols: HTTP, HTTPS, FTP, SMTP, POP3, DNS, DHCP, Telnet, SSH, SNMP
+   - Port numbers identify applications
+   - Well-known ports: 0-1023 (HTTP-80, HTTPS-443, FTP-21, SSH-22, DNS-53)
+   - Registered ports: 1024-49151
+   - Dynamic/Private ports: 49152-65535
+
+3. Transport Layer:
+   - Same as OSI Transport Layer
+   - Provides end-to-end communication
+   - Two main protocols: TCP and UDP
+
+   TCP (Transmission Control Protocol):
+   - Connection-oriented protocol (establishes connection before data transfer)
+   - Reliable delivery (acknowledges received data)
+   - Ordered delivery (data arrives in order sent)
+   - Flow control (prevents receiver overflow)
+   - Error control (detects and retransmits lost packets)
+   - Three-way handshake for connection establishment: SYN → SYN-ACK → ACK
+   - Four-way handshake for connection termination: FIN → ACK → FIN → ACK
+   - Slower than UDP due to overhead
+   - Uses: Web browsing, email, file transfer
+   - Header size: 20-60 bytes
+
+   UDP (User Datagram Protocol):
+   - Connectionless protocol (no connection establishment)
+   - Unreliable (no acknowledgment, no retransmission)
+   - Unordered delivery (packets may arrive out of order)
+   - No flow control or error control
+   - Faster than TCP, less overhead
+   - Uses: Video streaming, online gaming, DNS, VoIP, live broadcasts
+   - Header size: 8 bytes
+   - Simple and lightweight
+
+   TCP vs UDP Comparison:
+   - TCP: Reliable, slow, connection-oriented, ordered, flow control
+   - UDP: Unreliable, fast, connectionless, unordered, no flow control
+   - Choose TCP when accuracy matters, UDP when speed matters
+
+2. Internet Layer:
+   - Same as OSI Network Layer
+   - Handles logical addressing and routing
+   - Main protocol: IP (Internet Protocol)
+
+   IPv4 (Internet Protocol version 4):
+   - 32-bit address (4 bytes)
+   - Address format: xxx.xxx.xxx.xxx (0-255 for each octet)
+   - Total addresses: 2^32 = ~4.3 billion
+   - Address exhaustion problem (running out of addresses)
+   - Classes: A, B, C, D, E
+   - Private addresses: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+   - Special addresses: 127.0.0.1 (loopback), 0.0.0.0 (default)
+   - Header size: 20-60 bytes
+
+   IPv6 (Internet Protocol version 6):
+   - 128-bit address (16 bytes)
+   - Address format: xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx (hexadecimal)
+   - Total addresses: 2^128 = 340 undecillion
+   - Solves address exhaustion
+   - Simplified header (40 bytes fixed)
+   - Built-in security (IPsec)
+   - Auto-configuration capability
+   - Example: 2001:0db8:85a3:0000:0000:8a2e:0370:7334
+
+   ICMP (Internet Control Message Protocol):
+   - Used for error reporting and diagnostics
+   - Not used for data transfer
+   - Messages: Echo Request/Reply (ping), Destination Unreachable, Time Exceeded, Redirect
+   - Tools using ICMP: ping (tests connectivity), traceroute (traces path)
+
+   ARP (Address Resolution Protocol):
+   - Maps IP address to MAC address
+   - Sender broadcasts ARP request: "Who has IP x.x.x.x?"
+   - Owner replies with MAC address
+   - ARP cache stores mappings temporarily
+
+   NAT (Network Address Translation):
+   - Translates private IP to public IP
+   - Conserves public IP addresses
+   - Provides security (hides internal network)
+   - Types: Static NAT, Dynamic NAT, PAT (Port Address Translation)
+
+1. Network Access Layer (Link Layer):
+   - Combines OSI's Data Link and Physical layers
+   - Handles physical transmission and data link control
+   - Functions: Framing, physical addressing, error detection, access control
+   - Protocols: Ethernet, Wi-Fi (802.11), PPP, ARP
+   - Defines how data is physically sent through network
+
+OSI vs TCP/IP Model Comparison:
+- OSI: 7 layers, theoretical, protocol-independent
+- TCP/IP: 4 layers, practical, protocol-specific
+- OSI: Application/Presentation/Session separate
+- TCP/IP: Combined into Application layer
+- OSI: More detailed and complex
+- TCP/IP: Simpler and widely implemented
+- OSI: Used for learning and understanding
+- TCP/IP: Used in real-world networks (Internet)
+
+Network Layers (Detailed Functions)
+
+Data Encapsulation Process:
+Each layer adds its own header (and sometimes trailer) to data from layer above
+
+Application Layer:
+- Data created by application
+- Example: HTTP request
+
+Transport Layer:
+- Adds TCP/UDP header (source/destination port, sequence number, flags)
+- Data becomes Segment (TCP) or Datagram (UDP)
+- Example: TCP segment with port 80 for HTTP
+
+Network Layer:
+- Adds IP header (source/destination IP address, TTL, protocol)
+- Segment becomes Packet
+- Example: Packet with source 192.168.1.5, destination 8.8.8.8
+
+Data Link Layer:
+- Adds Ethernet header (source/destination MAC address)
+- Adds Ethernet trailer (CRC for error checking)
+- Packet becomes Frame
+- Example: Frame with MAC addresses of source and next hop
+
+Physical Layer:
+- Converts frame to bits (0s and 1s)
+- Transmits over physical medium (cable, wireless)
+- Example: Electrical signals on Ethernet cable
+
+Addressing at Different Layers:
+- Application Layer: URLs, email addresses (application-specific)
+- Transport Layer: Port numbers (identifies application)
+- Network Layer: IP addresses (logical addressing, identifies network and host)
+- Data Link Layer: MAC addresses (physical addressing, identifies device on local network)
+
+Example of Complete Communication:
+User requests www.google.com in browser:
+1. Application Layer: DNS query to resolve domain to IP
+2. Transport Layer: UDP segment with source/dest port
+3. Network Layer: IP packet with source/dest IP
+4. Data Link Layer: Ethernet frame with MAC addresses
+5. Physical Layer: Electrical/optical signals transmitted
+(Process reverses at receiving end)
+
+Routing Algorithms
+
+What is Routing?
+Routing is the process of selecting paths in a network to send data from source to destination. Routers use routing algorithms to determine the best path based on various metrics like distance, cost, delay, bandwidth, and reliability.
+
+Routing Metrics:
+- Hop Count: Number of routers packet must pass through
+- Bandwidth: Data capacity of link
+- Delay: Time taken to traverse link
+- Load: Current traffic on link
+- Reliability: Error rate and stability of link
+- Cost: Monetary cost or administrative preference
+
+Types of Routing:
+1. Static Routing:
+   - Routes manually configured by network administrator
+   - Does not adapt to network changes
+   - Simple, predictable, secure
+   - Suitable for small, stable networks
+   - No routing protocol overhead
+
+2. Dynamic Routing:
+   - Routes automatically adjusted based on network topology changes
+   - Routers exchange routing information using protocols
+   - Adapts to failures and congestion
+   - Suitable for large, complex networks
+   - Examples: RIP, OSPF, BGP
+
+3. Default Routing:
+   - Route used when no specific route found
+   - Often points to ISP or gateway
+   - Simple configuration
+
+Routing Algorithms Classification:
+
+Adaptive (Dynamic) vs Non-Adaptive (Static):
+- Adaptive: Change routes based on current network state (RIP, OSPF)
+- Non-Adaptive: Routes fixed, do not change (static routing)
+
+Centralized vs Distributed:
+- Centralized: Single node has complete network information
+- Distributed: Each router has partial information, shares with neighbors
+
+Global vs Decentralized:
+- Global: All routers have complete topology (Link State)
+- Decentralized: Routers know only neighbors (Distance Vector)
+
+Major Routing Algorithms:
+
+1. Distance Vector Routing:
+   - Each router maintains distance table (cost to each destination)
+   - Routers periodically share tables with immediate neighbors
+   - Uses Bellman-Ford algorithm
+   - Metric usually hop count
+   - Information shared: "I can reach network X with cost Y"
+   
+   Working:
+   - Router sends its entire routing table to neighbors
+   - Neighbors update their tables based on received information
+   - Process repeats until convergence (all routers have consistent info)
+   
+   Advantages:
+   - Simple to implement and configure
+   - Less CPU and memory intensive
+   - Works well in small networks
+   
+   Disadvantages:
+   - Slow convergence (takes time to update after changes)
+   - Count-to-infinity problem (bad routes persist)
+   - Periodic updates consume bandwidth
+   - Limited scalability
+   
+   Protocols using Distance Vector:
+   - RIP (Routing Information Protocol): Max 15 hops, updates every 30 seconds
+   - IGRP (Interior Gateway Routing Protocol): Cisco proprietary
+   - EIGRP (Enhanced IGRP): Advanced Cisco protocol
+   
+   Count-to-Infinity Problem:
+   - When link fails, routers may form routing loops
+   - Distance to failed destination keeps increasing
+   - Solutions: Split horizon, Route poisoning, Hold-down timers
+
+2. Link State Routing:
+   - Each router has complete map of network topology
+   - Routers exchange link state information (not full routing tables)
+   - Uses Dijkstra's shortest path algorithm
+   - More intelligent than distance vector
+   
+   Working:
+   - Each router discovers neighbors
+   - Measures cost/delay to each neighbor
+   - Creates Link State Packet (LSP) with this information
+   - Floods LSP to all routers in network
+   - Each router builds complete topology map
+   - Runs Dijkstra's algorithm to find shortest paths
+   
+   Advantages:
+   - Fast convergence
+   - No count-to-infinity problem
+   - Scalable for large networks
+   - More accurate routing decisions
+   - Less bandwidth consumption (sends only changes)
+   
+   Disadvantages:
+   - Complex to implement
+   - Requires more CPU power and memory
+   - Initial flooding can be intensive
+   
+   Protocols using Link State:
+   - OSPF (Open Shortest Path First): Industry standard, hierarchical design
+   - IS-IS (Intermediate System to Intermediate System): Used by ISPs
+
+3. Path Vector Routing:
+   - Similar to distance vector but includes entire path
+   - Exchanges complete path information, not just distance
+   - Prevents routing loops (can detect if router already in path)
+   - Used in inter-domain routing (between autonomous systems)
+   
+   Working:
+   - Router advertises path: "To reach X, go through [A, B, C]"
+   - Receiving router checks if it's already in path
+   - If yes, rejects route (avoids loop)
+   - If no, adds itself and forwards to neighbors
+   
+   Protocol using Path Vector:
+   - BGP (Border Gateway Protocol): Routes traffic between ISPs and organizations
+   - BGP is the routing protocol of the Internet
+   - Uses policies and rules beyond just shortest path
+   - Considers political, economic, and security factors
+
+Distance Vector vs Link State Comparison:
+- Distance Vector: Simple, slow convergence, routing loops possible, less overhead
+- Link State: Complex, fast convergence, no loops, more overhead
+- Distance Vector: "Tell neighbors about everyone"
+- Link State: "Tell everyone about neighbors"
+
+Hierarchical Routing:
+- Divides large network into regions/areas
+- Reduces routing table size
+- Inter-area routing uses summarized information
+- Used in OSPF (areas) and BGP (autonomous systems)
+
+Routing in Internet:
+- Divided into Autonomous Systems (AS)
+- Interior Gateway Protocols (IGP): Within AS (RIP, OSPF, EIGRP)
+- Exterior Gateway Protocols (EGP): Between AS (BGP)
+- Internet uses BGP to exchange routes between ISPs
+
+Congestion Control
+
+What is Congestion?
+Congestion occurs when the network load exceeds network capacity, causing packet delays, packet loss, and degraded performance. It happens when too many packets are sent into the network at the same time, overwhelming routers and links. Congestion is like traffic jam on highway - too many cars (packets) trying to use limited road space (bandwidth).
+
+Causes of Congestion:
+- Packet arrival rate exceeds transmission capacity
+- Insufficient buffer space in routers
+- Slow processors in routers
+- Bursty traffic (sudden spike in data)
+- Multiple sources sending to same destination
+- Bottleneck links (low bandwidth links in path)
+
+Effects of Congestion:
+- Increased packet delay (queuing delay)
+- Packet loss (buffers overflow)
+- Reduced throughput (useful data delivered)
+- Wasted bandwidth (retransmissions)
+- Timeouts and retransmissions (worsen congestion)
+- Network collapse (severe congestion, no useful work)
+
+Congestion Control vs Flow Control:
+Flow Control:
+- Point-to-point problem (sender to receiver)
+- Prevents sender from overwhelming receiver
+- Receiver controls sending rate
+- Handled by Transport layer
+
+Congestion Control:
+- Global problem (involves entire network)
+- Prevents network from being overwhelmed
+- Network controls sending rate
+- Handled by Network and Transport layers
+
+Congestion Control Approaches:
+
+1. Open Loop (Prevention):
+   - Policies applied before congestion occurs
+   - Design decisions to prevent congestion
+   - Does not use feedback from network
+   
+   Techniques:
+   - Retransmission Policy: Selective retransmission instead of Go-Back-N
+   - Window Policy: Selective acknowledgment, dynamic window sizing
+   - Acknowledgment Policy: Delayed ACK (acknowledge multiple packets together)
+   - Discarding Policy: Intelligent packet dropping based on priority
+   - Admission Policy: Limit number of connections, use reservations
+
+2. Closed Loop (Recovery):
+   - Policies applied after congestion detected
+   - Uses feedback from network
+   - Reactive approach
+   
+   Steps:
+   - Monitor network to detect congestion
+   - Pass congestion information to sources
+   - Adjust traffic to alleviate congestion
+   
+   Detection Methods:
+   - Packet loss indicates congestion
+   - Increased delay/RTT (Round Trip Time)
+   - Router sends ICMP Source Quench
+   - Explicit Congestion Notification (ECN)
+
+Congestion Control Algorithms:
+
+1. Leaky Bucket Algorithm:
+   - Traffic shaping algorithm
+   - Converts bursty traffic to smooth, constant rate
+   - Bucket (buffer) holds packets
+   - Packets leak out at constant rate
+   - If bucket full, new packets discarded
+   
+   Analogy: Water poured into bucket with small hole at bottom
+   - Water enters at variable rate (bursty input)
+   - Water leaks at constant rate (smooth output)
+   - If bucket overflows, water spills (packets dropped)
+   
+   Advantages:
+   - Smooths traffic flow
+   - Simple to implement
+   - Provides constant output rate
+   
+   Disadvantages:
+   - Discards packets when bucket full
+   - Does not use idle capacity when available
+
+2. Token Bucket Algorithm:
+   - More flexible than leaky bucket
+   - Tokens generated at constant rate and stored in bucket
+   - Each packet needs token to be transmitted
+   - If tokens available, packet sent immediately
+   - If no tokens, packet must wait or dropped
+   
+   Working:
+   - Tokens added to bucket at rate r per second
+   - Bucket capacity is b tokens
+   - Packet of size n needs n tokens
+   - If n tokens available, packet sent and tokens removed
+   - If fewer than n tokens, packet waits
+   
+   Advantages:
+   - Allows bursts (up to bucket capacity)
+   - Uses idle periods (saves tokens)
+   - More flexible than leaky bucket
+   
+   Disadvantages:
+   - Still may drop packets if bucket empty
+   - Requires token generation mechanism
+
+3. TCP Congestion Control:
+   TCP uses multiple mechanisms to control congestion
+   
+   Components:
+   - Slow Start: Exponentially increase window size from small value
+   - Congestion Avoidance: Linearly increase window size
+   - Fast Retransmit: Retransmit lost packet immediately (after 3 duplicate ACKs)
+   - Fast Recovery: Reduce window size but don't restart from slow start
+   
+   Congestion Window (cwnd):
+   - Sender maintains congestion window
+   - Limits amount of unacknowledged data
+   - Adjusted based on network conditions
+   - Effective window = min(receiver window, congestion window)
+   
+   Slow Start Phase:
+   - Starts with cwnd = 1 MSS (Maximum Segment Size)
+   - For each ACK received, cwnd doubles (exponential growth)
+   - Continues until cwnd reaches threshold (ssthresh)
+   - Then switches to congestion avoidance
+   - Goal: Quickly find available bandwidth
+   
+   Congestion Avoidance Phase:
+   - After reaching threshold, increase cwnd linearly
+   - For each RTT, increase cwnd by 1 MSS (additive increase)
+   - Continues until packet loss detected
+   - Goal: Probe for extra bandwidth cautiously
+   
+   Detecting Congestion:
+   - Timeout: No ACK received within timeout period (severe congestion)
+   - Three Duplicate ACKs: Receiver sends same ACK three times (mild congestion)
+   
+   Response to Congestion:
+   - On Timeout:
+     * Set ssthresh = cwnd / 2
+     * Set cwnd = 1 MSS
+     * Enter slow start phase
+   
+   - On Three Duplicate ACKs:
+     * Set ssthresh = cwnd / 2
+     * Set cwnd = ssthresh + 3 MSS
+     * Enter fast recovery
+   
+   Fast Retransmit:
+   - Don't wait for timeout
+   - Retransmit packet immediately after 3 duplicate ACKs
+   - Faster recovery from single packet loss
+   
+   Fast Recovery:
+   - After fast retransmit, don't go to slow start
+   - Set cwnd = ssthresh
+   - Enter congestion avoidance directly
+   - Faster recovery than traditional approach
+   
+   AIMD (Additive Increase Multiplicative Decrease):
+   - Increase window additively (add 1 per RTT)
+   - Decrease window multiplicatively (divide by 2 on loss)
+   - Creates sawtooth pattern in throughput graph
+   - Provides fairness among TCP connections
+
+4. Explicit Congestion Notification (ECN):
+   - Routers mark packets instead of dropping them
+   - Uses bits in IP header
+   - Sender reduces rate upon receiving marked packet
+   - Avoids packet loss while signaling congestion
+   - Better performance than inferring from drops
+
+Quality of Service (QoS):
+Mechanisms to provide different priority to different traffic
+
+Techniques:
+- Traffic Shaping: Control traffic rate (leaky bucket, token bucket)
+- Resource Reservation: Reserve bandwidth for flows (RSVP protocol)
+- Admission Control: Accept connection only if resources available
+- Packet Scheduling: Decide packet transmission order
+  * FIFO: First in first out (simple, no priority)
+  * Priority Queuing: High priority first (starvation possible)
+  * Weighted Fair Queuing: Fair share based on weights
+
+Differentiated Services (DiffServ):
+- Mark packets with priority class
+- Routers treat packets based on marking
+- Scalable for large networks
+- Classes: Expedited Forwarding (EF), Assured Forwarding (AF), Best Effort
+
+Integrated Services (IntServ):
+- Per-flow resource reservation
+- Uses RSVP (Resource Reservation Protocol)
+- Guarantees QoS for individual flows
+- Not scalable for Internet
+
+Additional Networking Concepts
+
+DNS (Domain Name System):
+- Translates domain names to IP addresses
+- Hierarchical distributed database
+- Root servers → TLD servers → Authoritative servers
+- Types: Recursive query, Iterative query
+- Record types: A (IPv4), AAAA (IPv6), MX (mail), CNAME (alias), NS (nameserver)
+
+DHCP (Dynamic Host Configuration Protocol):
+- Automatically assigns IP addresses to devices
+- Eliminates manual IP configuration
+- Process: DISCOVER → OFFER → REQUEST → ACK
+- Also provides subnet mask, gateway, DNS server
+
+HTTP (HyperText Transfer Protocol):
+- Application layer protocol for web
+- Request-response model
+- Methods: GET, POST, PUT, DELETE, HEAD, PATCH
+- Status codes: 200 (OK), 404 (Not Found), 500 (Server Error), 301 (Redirect)
+- HTTP/1.1: Persistent connections, pipelining
+- HTTP/2: Multiplexing, server push, header compression
+- HTTP/3: Uses QUIC over UDP instead of TCP
+
+Email Protocols:
+- SMTP (Simple Mail Transfer Protocol): Sending email (port 25)
+- POP3 (Post Office Protocol): Downloading email (port 110)
+- IMAP (Internet Message Access Protocol): Accessing email on server (port 143)
+
+Network Security:
+- Encryption: Symmetric (AES, DES) and Asymmetric (RSA, ECC)
+- SSL/TLS: Secure communication (HTTPS uses TLS)
+- VPN (Virtual Private Network): Secure tunnel over Internet
+- Firewall: Filters traffic based on rules
+- IDS/IPS: Intrusion Detection/Prevention Systems
+- Authentication: Passwords, certificates, biometrics
+- Authorization: Access control lists (ACL)
+
+Common Network Attacks:
+- DoS/DDoS: Denial of Service attacks (overwhelm server)
+- Man-in-the-Middle: Intercept communication
+- Phishing: Fake websites to steal credentials
+- Packet Sniffing: Capture packets to read data
+- DNS Spoofing: Redirect to malicious server
+- SQL Injection: Exploit database vulnerabilities
+
+Wireless Networks:
+- Wi-Fi Standards: 802.11a/b/g/n/ac/ax (Wi-Fi 6)
+- Frequency bands: 2.4 GHz (longer range, more interference), 5 GHz (shorter range, less interference)
+- Security: WEP (weak), WPA, WPA2, WPA3 (strongest)
+- SSID: Network name
+- Access Point: Device that creates wireless network
+
+Cloud Computing and Networks:
+- SaaS: Software as a Service (Gmail, Office 365)
+- PaaS: Platform as a Service (Google App Engine, Heroku)
+- IaaS: Infrastructure as a Service (AWS EC2, Azure VMs)
+- CDN: Content Delivery Network (caches content closer to users)

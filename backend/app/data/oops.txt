@@ -1,0 +1,336 @@
+Object-Oriented Programming (OOP)
+
+What is Object-Oriented Programming?
+Object-Oriented Programming (OOP) is a programming paradigm that organizes code using objects and classes. It models real-world entities as software objects that contain both data (attributes) and behavior (methods). OOP makes code more modular, reusable, and easier to maintain. Popular OOP languages include Java, C++, Python, C#, and JavaScript.
+
+Why Use OOP?
+- Code Reusability: Write once, use multiple times through inheritance
+- Modularity: Break complex problems into smaller, manageable objects
+- Flexibility: Easy to modify and extend existing code
+- Maintainability: Changes in one part don't affect others
+- Security: Data hiding through encapsulation
+- Real-world modeling: Represents real entities naturally
+
+Class and Object
+
+What is a Class?
+A class is a blueprint or template for creating objects. It defines the structure and behavior that objects of that type will have. Think of a class as a cookie cutter that defines the shape, while objects are the actual cookies made from it.
+
+Components of a Class:
+- Attributes/Fields/Properties: Variables that store data (state of object)
+- Methods/Functions: Functions that define behavior (what object can do)
+- Constructor: Special method that initializes objects when created
+- Destructor: Special method called when object is destroyed (in some languages)
+
+Example of Class Structure:
+A Car class might have:
+- Attributes: color, brand, model, speed, fuel_level
+- Methods: start(), stop(), accelerate(), brake(), refuel()
+- Constructor: Initializes car with specific color and brand
+
+What is an Object?
+An object is an instance of a class. It is a concrete entity created from the class blueprint with actual values for attributes. Multiple objects can be created from one class, each with different attribute values.
+
+Example:
+From Car class, we can create objects:
+- car1 = new Car("Red", "Toyota")
+- car2 = new Car("Blue", "Honda")
+Both are Car objects but with different colors and brands.
+
+Relationship between Class and Object:
+- Class is abstract (blueprint), Object is concrete (actual instance)
+- Class is defined once, Objects can be created many times
+- Class occupies no memory until object is created
+- Objects occupy memory and have actual data
+
+Inheritance
+
+What is Inheritance?
+Inheritance is a mechanism where a new class (child/derived/subclass) acquires properties and methods from an existing class (parent/base/superclass). It promotes code reusability and establishes a hierarchical relationship between classes.
+
+Purpose of Inheritance:
+- Reuse existing code without rewriting
+- Create specialized versions of existing classes
+- Establish "IS-A" relationship (Dog IS-A Animal)
+- Implement hierarchical classification
+
+Types of Inheritance:
+
+1. Single Inheritance:
+   - One child class inherits from one parent class
+   - Example: Dog class inherits from Animal class
+   - Simplest form of inheritance
+
+2. Multiple Inheritance:
+   - One child class inherits from multiple parent classes
+   - Example: FlyingCar inherits from both Car and Aircraft
+   - Not supported in Java and C# (to avoid ambiguity)
+   - Supported in C++ and Python
+
+3. Multilevel Inheritance:
+   - Chain of inheritance with multiple levels
+   - Example: GrandChild inherits from Child, which inherits from Parent
+   - Forms inheritance hierarchy: Parent → Child → GrandChild
+
+4. Hierarchical Inheritance:
+   - Multiple child classes inherit from single parent class
+   - Example: Dog, Cat, Cow all inherit from Animal
+   - Creates tree-like structure
+
+5. Hybrid Inheritance:
+   - Combination of two or more types of inheritance
+   - Example: Mix of multiple and multilevel inheritance
+   - Can lead to diamond problem (ambiguity in method resolution)
+
+Key Inheritance Concepts:
+- Method Overriding: Child class provides specific implementation of parent's method
+- Super keyword: Refers to parent class members
+- Protected access: Members accessible in child classes but not outside
+- Constructor chaining: Child constructor calls parent constructor
+- IS-A relationship: Inheritance represents "is a" relationship (Car IS-A Vehicle)
+
+Polymorphism
+
+What is Polymorphism?
+Polymorphism means "many forms" and allows objects to be treated as instances of their parent class. The same method name can behave differently based on the object calling it. It enables one interface to be used for different data types or classes.
+
+Types of Polymorphism:
+
+1. Compile-Time Polymorphism (Static Binding/Early Binding):
+   Also called Method Overloading or Operator Overloading
+   Decision made at compile time
+
+   Method Overloading:
+   - Same method name with different parameters (number, type, or order)
+   - Return type alone cannot differentiate overloaded methods
+   - Example: 
+     add(int a, int b) - adds two integers
+     add(double a, double b) - adds two doubles
+     add(int a, int b, int c) - adds three integers
+
+   Operator Overloading:
+   - Same operator behaves differently with different data types
+   - Example: + operator adds numbers but concatenates strings
+   - Supported in C++, Python but not in Java
+
+2. Run-Time Polymorphism (Dynamic Binding/Late Binding):
+   Also called Method Overriding
+   Decision made at runtime based on actual object type
+
+   Method Overriding:
+   - Child class provides specific implementation of parent's method
+   - Method signature must be exactly same as parent's method
+   - Uses @Override annotation in Java
+   - Example:
+     Parent Animal has method sound()
+     Child Dog overrides with sound() that prints "Bark"
+     Child Cat overrides with sound() that prints "Meow"
+
+Benefits of Polymorphism:
+- Flexibility: One interface, multiple implementations
+- Extensibility: Easy to add new classes without changing existing code
+- Code reusability: Same method name for related operations
+- Loose coupling: Reduces dependencies between classes
+
+Real-World Example:
+Payment system where paymentMethod.processPayment() works for:
+- CreditCard.processPayment() - processes credit card
+- DebitCard.processPayment() - processes debit card
+- PayPal.processPayment() - processes PayPal
+Same method name, different implementations.
+
+Encapsulation
+
+What is Encapsulation?
+Encapsulation is the bundling of data (attributes) and methods that operate on that data into a single unit (class), while hiding internal implementation details from outside access. It is also called data hiding or information hiding.
+
+Purpose of Encapsulation:
+- Data Security: Prevents unauthorized access to data
+- Control: Provides controlled access through methods
+- Flexibility: Internal implementation can change without affecting outside code
+- Maintenance: Easier to modify and debug
+- Validation: Can validate data before setting values
+
+How Encapsulation Works:
+1. Declare class variables as private (cannot be accessed directly)
+2. Provide public getter methods to read values
+3. Provide public setter methods to modify values
+4. Add validation logic in setter methods
+
+Access Modifiers:
+- Private: Accessible only within same class
+- Public: Accessible from anywhere
+- Protected: Accessible within same class and child classes
+- Default/Package: Accessible within same package (Java)
+
+Example of Encapsulation:
+BankAccount class:
+- Private variable: balance (cannot access directly)
+- Public method: getBalance() to read balance
+- Public method: deposit(amount) to add money with validation
+- Public method: withdraw(amount) to remove money with validation
+This ensures balance cannot be set to invalid values directly.
+
+Getter and Setter Methods:
+- Getter (Accessor): Returns value of private variable
+  Example: public double getBalance() { return balance; }
+- Setter (Mutator): Sets value of private variable with validation
+  Example: public void setBalance(double bal) { 
+    if(bal >= 0) balance = bal; 
+  }
+
+Benefits of Encapsulation:
+- Prevents accidental modification of data
+- Provides read-only or write-only properties
+- Enables validation before data modification
+- Hides complexity from users
+- Achieves loose coupling
+
+Abstraction
+
+What is Abstraction?
+Abstraction is the process of hiding complex implementation details and showing only essential features to the user. It focuses on what an object does rather than how it does it. Abstraction reduces complexity by hiding unnecessary details.
+
+Purpose of Abstraction:
+- Simplification: User sees only relevant information
+- Complexity management: Hides implementation details
+- Focus on functionality: Emphasizes what object does
+- Flexibility: Implementation can change without affecting users
+- Security: Internal logic remains hidden
+
+Difference Between Abstraction and Encapsulation:
+- Abstraction: Hides complexity (design level)
+- Encapsulation: Hides data (implementation level)
+- Abstraction focuses on WHAT, Encapsulation focuses on HOW
+- Abstraction uses abstract classes/interfaces, Encapsulation uses access modifiers
+
+Ways to Achieve Abstraction:
+
+1. Abstract Classes:
+   - Class declared with abstract keyword
+   - Cannot be instantiated (cannot create objects directly)
+   - Can have both abstract methods (no body) and concrete methods (with body)
+   - Child class must implement all abstract methods
+   - Can have constructors and variables
+   - Supports partial abstraction (some methods implemented, some not)
+
+   Example:
+   Abstract class Shape has:
+   - Abstract method: calculateArea() (no implementation)
+   - Concrete method: display() (with implementation)
+   Child classes Circle and Rectangle must implement calculateArea()
+
+2. Interfaces:
+   - Pure abstraction (all methods are abstract by default)
+   - Declared using interface keyword
+   - Cannot have constructors
+   - All methods are public and abstract (before Java 8)
+   - Variables are public, static, and final (constants)
+   - Class implements interface using implements keyword
+   - A class can implement multiple interfaces
+   - Supports 100% abstraction
+
+   Example:
+   Interface Drawable has method draw()
+   Classes Circle, Rectangle implement Drawable and provide draw() implementation
+
+   Modern features (Java 8+):
+   - Default methods: Methods with implementation in interface
+   - Static methods: Utility methods in interface
+
+Levels of Abstraction:
+- 0% Abstraction: Concrete class with all methods implemented
+- Partial Abstraction: Abstract class with some abstract and some concrete methods
+- 100% Abstraction: Interface with all methods abstract (before Java 8)
+
+Real-World Example:
+Car abstraction:
+- User sees: steering wheel, pedals, gear (essential features)
+- User doesn't see: engine mechanics, fuel injection, transmission details (hidden complexity)
+Driver uses car without knowing internal working.
+
+Relationship Between OOP Concepts
+
+How OOP Concepts Work Together:
+- Encapsulation: Bundles data and methods, hides implementation
+- Abstraction: Hides complexity, shows only essential features
+- Inheritance: Enables code reuse through parent-child relationship
+- Polymorphism: Allows same interface for different implementations
+
+Hierarchy of Concepts:
+1. Start with Abstraction: Define what objects should do (interfaces/abstract classes)
+2. Use Encapsulation: Hide implementation details and data
+3. Apply Inheritance: Create hierarchies and reuse code
+4. Implement Polymorphism: Allow flexible method implementations
+
+Additional OOP Concepts
+
+Constructor:
+- Special method called when object is created
+- Same name as class
+- No return type (not even void)
+- Initializes object attributes
+- Types: Default constructor (no parameters), Parameterized constructor (with parameters), Copy constructor (creates copy of object)
+
+Method Overloading vs Method Overriding:
+Method Overloading:
+- Same method name, different parameters
+- Compile-time polymorphism
+- Happens in same class
+- Return type can be different
+
+Method Overriding:
+- Same method name and parameters
+- Runtime polymorphism
+- Happens in parent-child classes
+- Return type must be same or covariant
+
+Association:
+- Relationship between two classes
+- Types: Aggregation (HAS-A weak relationship), Composition (HAS-A strong relationship)
+- Example: Car HAS-A Engine (composition), Department HAS-A Professor (aggregation)
+
+Static Members:
+- Belong to class, not objects
+- Shared across all instances
+- Accessed using class name
+- Static variables: Shared memory across all objects
+- Static methods: Can be called without creating object
+
+This Keyword:
+- Refers to current object
+- Used to differentiate between instance variables and parameters
+- Calls current class constructor
+- Passes current object as parameter
+
+Advantages of OOP:
+- Modularity and code organization
+- Reusability through inheritance
+- Flexibility through polymorphism
+- Security through encapsulation
+- Easy troubleshooting and maintenance
+- Parallel development possible
+- Scalability for large applications
+
+Disadvantages of OOP:
+- Steeper learning curve than procedural programming
+- Larger program size and slower execution
+- Requires more planning in design phase
+- Not suitable for all types of problems
+
+Common OOP Languages:
+- Java: Pure OOP, platform-independent, used in enterprise applications
+- C++: Supports both procedural and OOP, high performance
+- Python: Multi-paradigm, easy syntax, widely used
+- C#: Microsoft's OOP language for .NET framework
+- JavaScript: Object-based, used in web development
+- Ruby: Pure OOP, everything is an object
+- Swift: Apple's modern OOP language for iOS development
+
+Real-World OOP Applications:
+- Banking systems: Account, Transaction, Customer classes
+- E-commerce: Product, Cart, Order, Payment classes
+- Social media: User, Post, Comment, Like classes
+- Gaming: Player, Enemy, Weapon, Level classes
+- Library management: Book, Member, Librarian, Transaction classes
+- Hospital management: Patient, Doctor, Appointment, MedicalRecord classes

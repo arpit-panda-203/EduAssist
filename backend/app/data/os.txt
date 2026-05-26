@@ -1,0 +1,710 @@
+Operating System (OS)
+
+What is an Operating System?
+An Operating System is system software that acts as an interface between computer hardware and the end user. It manages all hardware and software resources of the computer system and provides an environment for programs to execute. The OS controls and coordinates the use of hardware among various applications and users. Examples include Windows, Linux, macOS, Unix, Android, and iOS.
+
+Functions of an Operating System:
+- Process Management: Creates, schedules, and terminates processes
+- Memory Management: Allocates and deallocates memory to processes
+- File Management: Organizes and manages files on storage devices
+- Device Management: Controls and coordinates hardware devices
+- Security: Protects system from unauthorized access
+- User Interface: Provides GUI or CLI for user interaction
+- Resource Allocation: Distributes resources among competing processes
+- Error Detection: Monitors system for errors and takes corrective action
+
+Types of Operating Systems:
+- Batch OS: Processes jobs in batches without user interaction (early mainframes)
+- Time-Sharing OS: Multiple users share CPU time (Unix, Linux)
+- Distributed OS: Manages multiple computers as single system
+- Real-Time OS: Guarantees response within time constraints (embedded systems, robotics)
+- Network OS: Manages network resources (Windows Server, Linux Server)
+- Mobile OS: Designed for mobile devices (Android, iOS)
+
+Process and Thread
+
+What is a Process?
+A process is a program in execution. It is an active entity that includes the program code, current activity (program counter), process stack, data section, and heap. Each process has its own memory space and system resources. A process goes through various states during its lifetime from creation to termination.
+
+Process Components:
+- Text Section: Contains executable program code
+- Data Section: Contains global and static variables
+- Heap: Dynamically allocated memory during runtime
+- Stack: Contains temporary data like function parameters, return addresses, local variables
+- Process Control Block (PCB): Contains process information maintained by OS
+
+Process Control Block (PCB):
+The PCB is a data structure maintained by the OS for every process. It contains:
+- Process ID (PID): Unique identifier for the process
+- Process State: Current state (new, ready, running, waiting, terminated)
+- Program Counter: Address of next instruction to execute
+- CPU Registers: Contents of processor registers
+- CPU Scheduling Information: Priority, scheduling queue pointers
+- Memory Management Information: Page tables, segment tables
+- Accounting Information: CPU usage, time limits, process numbers
+- I/O Status Information: List of open files, I/O devices allocated
+
+Process States:
+1. New: Process is being created
+2. Ready: Process is waiting to be assigned to CPU
+3. Running: Process instructions are being executed
+4. Waiting/Blocked: Process is waiting for I/O operation or event
+5. Terminated: Process has finished execution
+
+Process State Transitions:
+- New → Ready: Process admitted to ready queue
+- Ready → Running: Scheduler dispatches process to CPU
+- Running → Ready: Time quantum expired (preemption)
+- Running → Waiting: Process requests I/O or waits for event
+- Waiting → Ready: I/O completion or event occurs
+- Running → Terminated: Process completes execution
+
+What is a Thread?
+A thread is a lightweight process, the smallest unit of CPU execution. Multiple threads can exist within a single process, sharing the same memory space and resources but executing independently. Threads are also called lightweight processes because they require fewer resources than processes.
+
+Thread Components:
+- Thread ID: Unique identifier
+- Program Counter: Points to next instruction
+- Register Set: CPU register values
+- Stack: Local variables and function calls
+
+Types of Threads:
+1. User-Level Threads:
+   - Managed by user-level thread library
+   - Fast to create and manage
+   - OS is not aware of these threads
+   - If one thread blocks, entire process blocks
+   - Cannot take advantage of multiprocessor systems
+
+2. Kernel-Level Threads:
+   - Managed directly by operating system
+   - Slower to create and manage than user threads
+   - OS schedules threads individually
+   - If one thread blocks, others can continue
+   - Can run on different processors simultaneously
+
+Process vs Thread:
+Processes:
+- Independent execution units
+- Have separate memory space
+- Heavy-weight, require more resources
+- Inter-process communication is expensive
+- Creation and context switching is slower
+- One process cannot directly access another's memory
+
+Threads:
+- Subset of a process
+- Share memory space with other threads of same process
+- Light-weight, require fewer resources
+- Communication between threads is easy and fast
+- Creation and context switching is faster
+- Threads can directly read/write shared data
+
+Multithreading Benefits:
+- Responsiveness: One thread handles user interface while others do background work
+- Resource Sharing: Threads share memory and resources of process
+- Economy: Creating threads is cheaper than creating processes
+- Scalability: Threads can run on different processors in multiprocessor systems
+
+Multithreading Models:
+- Many-to-One: Many user threads mapped to one kernel thread
+- One-to-One: Each user thread mapped to one kernel thread (Windows, Linux)
+- Many-to-Many: Many user threads mapped to many kernel threads
+
+CPU Scheduling
+
+What is CPU Scheduling?
+CPU scheduling is the process of selecting which process/thread should use the CPU when it becomes available. The scheduler determines the order in which processes execute. Good scheduling improves CPU utilization, throughput, and response time while ensuring fairness among processes.
+
+Why CPU Scheduling is Needed:
+- Multiprogramming: Multiple processes compete for CPU
+- Maximize CPU utilization: Keep CPU busy as much as possible
+- Fair allocation: Give each process fair share of CPU time
+- Minimize waiting time: Reduce time processes spend waiting
+- Maximize throughput: Complete more processes in less time
+
+Scheduling Criteria:
+- CPU Utilization: Percentage of time CPU is busy (goal: maximize)
+- Throughput: Number of processes completed per unit time (goal: maximize)
+- Turnaround Time: Total time from submission to completion (goal: minimize)
+- Waiting Time: Time spent in ready queue (goal: minimize)
+- Response Time: Time from submission to first response (goal: minimize)
+
+Types of Schedulers:
+1. Long-Term Scheduler (Job Scheduler):
+   - Selects processes from job pool and loads into memory
+   - Controls degree of multiprogramming
+   - Invoked infrequently (seconds or minutes)
+   - Decides which processes to admit to ready queue
+
+2. Short-Term Scheduler (CPU Scheduler):
+   - Selects process from ready queue and allocates CPU
+   - Invoked very frequently (milliseconds)
+   - Must be fast to minimize overhead
+   - Executes most frequently
+
+3. Medium-Term Scheduler:
+   - Performs swapping (removing processes from memory)
+   - Reduces degree of multiprogramming
+   - Brings back swapped-out processes later
+
+Preemptive vs Non-Preemptive Scheduling:
+Non-Preemptive (Cooperative):
+- Process runs until it voluntarily releases CPU
+- Process runs until completion or blocks for I/O
+- No interruption by scheduler
+- Simple to implement but can lead to starvation
+- Examples: FCFS, SJF (non-preemptive)
+
+Preemptive:
+- OS can forcibly take CPU from running process
+- Process can be interrupted and moved to ready queue
+- Prevents monopolization of CPU
+- Requires context switching overhead
+- Examples: Round Robin, Priority Scheduling (preemptive), SRTF
+
+CPU Scheduling Algorithms:
+
+1. First Come First Serve (FCFS):
+   - Non-preemptive algorithm
+   - Processes executed in order of arrival
+   - Simple to understand and implement
+   - Convoy Effect: Short processes wait for long process to complete
+   - Average waiting time is generally high
+   - No starvation (every process eventually executes)
+
+2. Shortest Job First (SJF):
+   - Non-preemptive version
+   - Process with shortest burst time executes first
+   - Optimal algorithm (minimizes average waiting time)
+   - Difficult to predict burst time accurately
+   - Can cause starvation of long processes
+   - Not practical for interactive systems
+
+3. Shortest Remaining Time First (SRTF):
+   - Preemptive version of SJF
+   - Process with shortest remaining time executes
+   - Can preempt currently running process
+   - Optimal for minimizing average waiting time
+   - High overhead due to frequent context switches
+   - Starvation possible for long processes
+
+4. Priority Scheduling:
+   - Each process assigned a priority number
+   - CPU allocated to highest priority process
+   - Can be preemptive or non-preemptive
+   - Problem: Starvation of low-priority processes
+   - Solution: Aging (gradually increase priority of waiting processes)
+   - Priority can be internal (time limits, memory requirements) or external (importance, funds paid)
+
+5. Round Robin (RR):
+   - Preemptive algorithm designed for time-sharing systems
+   - Each process gets small time quantum (typically 10-100 ms)
+   - After quantum expires, process preempted and added to end of ready queue
+   - Fair allocation, no starvation
+   - Performance depends on time quantum size
+   - Small quantum: High context switching overhead
+   - Large quantum: Behaves like FCFS
+   - Suitable for interactive systems
+
+6. Multilevel Queue Scheduling:
+   - Ready queue divided into multiple separate queues
+   - Each queue has its own scheduling algorithm
+   - Processes permanently assigned to one queue
+   - Example: Foreground (interactive) uses RR, Background (batch) uses FCFS
+   - Scheduling between queues: Fixed priority or time slicing
+
+7. Multilevel Feedback Queue Scheduling:
+   - Allows processes to move between queues
+   - Process using too much CPU time moved to lower priority queue
+   - Process waiting too long moved to higher priority queue
+   - Prevents starvation through aging
+   - Most flexible and complex algorithm
+   - Used in many modern operating systems
+
+Context Switching:
+- Process of saving state of current process and loading state of next process
+- Triggered by interrupts, system calls, or time quantum expiration
+- Steps: Save PCB of current process, Load PCB of next process, Flush cache and TLB
+- Pure overhead (no useful work done during switch)
+- Time depends on hardware support and memory speed
+
+Deadlock
+
+What is Deadlock?
+Deadlock is a situation where a set of processes are blocked because each process is holding a resource and waiting for another resource held by another process in the set. No process can proceed, creating a circular wait condition. Deadlock is a permanent blocking of processes that can only be resolved by external intervention.
+
+Real-World Analogy:
+Four cars at a four-way intersection, each waiting for the other to move first. No car can proceed because each is blocking the path of another. This creates a deadlock situation.
+
+Necessary Conditions for Deadlock (All must hold simultaneously):
+1. Mutual Exclusion:
+   - At least one resource must be non-shareable
+   - Only one process can use the resource at a time
+   - Example: Printer cannot be shared simultaneously
+
+2. Hold and Wait:
+   - Process holding at least one resource is waiting for additional resources
+   - Process holds resource while waiting for another
+   - Example: Process holds printer, waiting for scanner
+
+3. No Preemption:
+   - Resources cannot be forcibly taken from processes
+   - Resource released only voluntarily by the process
+   - OS cannot force process to release resource
+
+4. Circular Wait:
+   - Set of processes {P0, P1, P2, ..., Pn} exists where:
+   - P0 waits for resource held by P1
+   - P1 waits for resource held by P2
+   - Pn waits for resource held by P0
+   - Forms a circular chain of waiting
+
+Resource Allocation Graph (RAG):
+- Visual representation of resource allocation state
+- Vertices: Processes (circles) and Resources (rectangles)
+- Edges: Request edge (process → resource), Assignment edge (resource → process)
+- If graph has no cycles: No deadlock
+- If graph has cycle: Deadlock may exist (certain if single instance per resource type)
+
+Deadlock Handling Strategies:
+
+1. Deadlock Prevention:
+   - Ensure at least one necessary condition never holds
+   - Break Mutual Exclusion: Make resources shareable (not always possible)
+   - Break Hold and Wait: Require process to request all resources at once, or release all before requesting new
+   - Break No Preemption: Allow forceful resource preemption
+   - Break Circular Wait: Order resources, processes must request in increasing order
+   - Cons: Low resource utilization, reduced system throughput
+
+2. Deadlock Avoidance:
+   - OS has advance information about resource requirements
+   - Before granting request, check if system remains in safe state
+   - Safe State: System can allocate resources to each process in some order without deadlock
+   - Unsafe State: No guarantee of deadlock avoidance
+   
+   Banker's Algorithm:
+   - Named after banking system where banker ensures all customers' needs can be met
+   - Requires processes to declare maximum resource needs in advance
+   - When process requests resource, check if allocation keeps system in safe state
+   - Grant request only if safe state maintained
+   - Steps: Check if request ≤ available, Simulate allocation, Run safety algorithm
+   - Safety Algorithm: Find process that can complete with available resources, mark as complete, repeat
+
+3. Deadlock Detection and Recovery:
+   - Allow deadlock to occur, then detect and recover
+   
+   Detection:
+   - Maintain resource allocation graph
+   - Periodically run deadlock detection algorithm
+   - Check for cycles in resource allocation graph
+   - Single instance: Use wait-for graph (simplified RAG)
+   - Multiple instances: Use detection algorithm similar to Banker's
+   
+   Recovery Methods:
+   - Process Termination:
+     * Abort all deadlocked processes (expensive, loses work)
+     * Abort one process at a time until deadlock eliminated
+     * Termination order: Priority, CPU time used, resources held, progress made
+   
+   - Resource Preemption:
+     * Select victim process and take resources
+     * Rollback process to safe state
+     * Risk of starvation (same process repeatedly selected)
+     * Solution: Include number of rollbacks in cost factor
+
+4. Deadlock Ignorance (Ostrich Algorithm):
+   - Ignore deadlock problem completely
+   - Assume deadlock never occurs or is very rare
+   - Let user handle deadlock if it occurs (restart system)
+   - Used in many operating systems (Windows, Linux) for simplicity
+   - Acceptable if deadlock occurs rarely and cost of prevention/avoidance is high
+
+Livelock:
+- Processes continuously change states in response to each other without making progress
+- Processes are active but not productive
+- Example: Two people meeting in narrow corridor, both step aside in same direction repeatedly
+- Differs from deadlock: Processes are not blocked, they're actively responding
+
+Starvation:
+- Process waits indefinitely for resource
+- Resource allocated to other processes continuously
+- Low-priority process may never get CPU in priority scheduling
+- Solution: Aging (gradually increase priority of waiting processes)
+
+Memory Management
+
+What is Memory Management?
+Memory management is the functionality of an OS that handles and manages primary memory (RAM). It keeps track of each memory location, allocates memory to processes when needed, and deallocates when process terminates. Effective memory management is crucial for system performance and stability.
+
+Goals of Memory Management:
+- Maximize memory utilization
+- Minimize fragmentation
+- Provide memory protection
+- Enable memory sharing between processes
+- Support both sequential and random access
+- Provide relocation capability
+- Ensure fast memory allocation and deallocation
+
+Memory Hierarchy:
+1. Registers: Fastest, smallest, most expensive (CPU registers)
+2. Cache: L1, L2, L3 cache (very fast, small)
+3. Main Memory (RAM): Fast, moderate size, volatile
+4. Secondary Storage (HDD/SSD): Slow, large, non-volatile
+5. Tertiary Storage: Optical disks, tape drives (slowest, largest)
+
+Logical vs Physical Address:
+- Logical Address (Virtual Address): Generated by CPU, used by program
+- Physical Address: Actual address in RAM
+- Memory Management Unit (MMU): Hardware that translates logical to physical address
+- Address Binding: Mapping logical address to physical address
+
+Address Binding Types:
+1. Compile Time: Address fixed at compile time (absolute code)
+2. Load Time: Address fixed when program loaded into memory
+3. Execution Time: Address can change during execution (most flexible)
+
+Memory Allocation Strategies:
+
+Contiguous Memory Allocation:
+Each process allocated single contiguous block of memory
+
+Fixed Partitioning (Static):
+- Memory divided into fixed-size partitions at system startup
+- Each partition holds exactly one process
+- Internal Fragmentation: Wasted space within partition
+- External Fragmentation: None (partitions are fixed)
+- Simple but inflexible, rarely used today
+
+Dynamic Partitioning (Variable):
+- Partitions created dynamically based on process size
+- Flexible, no internal fragmentation
+- External Fragmentation: Gaps between allocated blocks
+- Requires compaction to consolidate free space
+
+Allocation Algorithms:
+1. First Fit:
+   - Allocate first hole large enough
+   - Fast, starts search from beginning
+   - Creates small holes at start of memory
+
+2. Best Fit:
+   - Allocate smallest hole large enough
+   - Search entire list
+   - Creates smallest leftover holes
+   - Slower than first fit
+
+3. Worst Fit:
+   - Allocate largest available hole
+   - Leaves largest leftover holes
+   - Worst performer in simulations
+
+Fragmentation:
+- Internal Fragmentation: Wasted space within allocated block
+- External Fragmentation: Free memory scattered in small non-contiguous blocks
+- Solution: Compaction (shuffle memory to consolidate free space), Paging, Segmentation
+
+Paging:
+- Divides physical memory into fixed-size blocks called frames
+- Divides logical memory into same-size blocks called pages
+- OS maintains page table to map pages to frames
+- No external fragmentation
+- Small internal fragmentation (last page of process)
+
+Page Table:
+- Data structure that stores mapping of virtual pages to physical frames
+- Each process has its own page table
+- Page table entry contains: Frame number, Valid/invalid bit, Protection bits, Dirty bit, Reference bit
+- Page table stored in main memory (requires two memory accesses per reference)
+
+Translation Lookaside Buffer (TLB):
+- Fast cache memory for page table entries
+- Stores recently used page-to-frame mappings
+- Reduces memory access time significantly
+- TLB hit: Mapping found in TLB (fast)
+- TLB miss: Must access page table in memory (slow)
+- Effective memory access time = (TLB hit rate × TLB access) + (TLB miss rate × page table access)
+
+Segmentation:
+- Divides program into logical segments (code, data, stack, heap)
+- Each segment is variable-sized
+- Supports user's view of program
+- Segment table maps segment number and offset to physical address
+- Can have external fragmentation
+- Provides better protection and sharing than paging
+
+Segmentation with Paging:
+- Combines benefits of both techniques
+- Segment divided into pages
+- Reduces external fragmentation
+- Used in modern systems (Intel x86)
+
+Virtual Memory:
+- Technique that allows execution of processes not completely in physical memory
+- Separation of logical memory from physical memory
+- Benefits: Run programs larger than physical memory, More processes in memory, Less I/O for swapping
+
+Demand Paging:
+- Page loaded into memory only when needed (on demand)
+- Reduces initial load time
+- Less memory required
+- Page fault: Reference to page not in memory
+- Page fault handling: Find free frame, Load page from disk, Update page table, Restart instruction
+
+Page Replacement Algorithms:
+When memory full and page fault occurs, must replace existing page
+
+1. FIFO (First In First Out):
+   - Replace oldest page in memory
+   - Simple to implement using queue
+   - Suffers from Belady's Anomaly (more frames can increase page faults)
+   - Not optimal, poor performance
+
+2. Optimal (OPT):
+   - Replace page that will not be used for longest time in future
+   - Theoretical, requires future knowledge
+   - Lowest page fault rate, used as benchmark
+   - Not implementable in practice
+
+3. LRU (Least Recently Used):
+   - Replace page not used for longest time in past
+   - Approximates optimal algorithm
+   - Good performance, widely used
+   - Implementation: Counter, Stack, or approximation methods
+   - Expensive to implement exactly
+
+4. LRU Approximation (Second Chance):
+   - Uses reference bit with FIFO
+   - If reference bit = 1, give second chance and set bit to 0
+   - If reference bit = 0, replace page
+   - Simpler than true LRU
+
+5. Clock Algorithm:
+   - Enhanced second chance using circular list
+   - Hand points to oldest page
+   - Sweep through pages checking reference bits
+   - Better performance than FIFO
+
+Thrashing:
+- Situation where process spends more time paging than executing
+- Caused by insufficient memory for active processes
+- System performance degrades severely
+- Detection: Monitor page fault rate
+- Prevention: Reduce degree of multiprogramming, Increase memory, Use working set model
+
+Working Set Model:
+- Set of pages actively used by process in recent past
+- Working set size determines memory requirement
+- Locality of reference: Process references small set of pages frequently
+- System allocates frames based on working set size
+
+File System
+
+What is a File System?
+A file system is a method used by operating systems to organize, store, retrieve, and manage data on storage devices like hard drives, SSDs, and USB drives. It provides a way to store files and directories in an organized manner. The file system manages how data is stored and accessed, ensuring efficiency, reliability, and security.
+
+File:
+A file is a named collection of related information stored on secondary storage. Files are the smallest unit of logical storage that users interact with.
+
+File Attributes:
+- Name: Human-readable identifier
+- Identifier: Unique tag (number) within file system
+- Type: Text, binary, executable, image, video, etc.
+- Location: Pointer to device and location on device
+- Size: Current file size in bytes
+- Protection: Access control information (read, write, execute permissions)
+- Time/Date: Creation, last modification, last access timestamps
+- Owner: User who created the file
+
+File Types:
+- Regular Files: Text files, binary files, executable files
+- Directory Files: Contains list of other files
+- Special Files: Character special files (I/O devices), Block special files (disk drives)
+
+File Operations:
+- Create: Allocate space and make entry in directory
+- Open: Prepare file for reading/writing, load metadata
+- Read: Read data from current position
+- Write: Write data to current position
+- Seek: Reposition file pointer to specific location
+- Close: Free resources and update metadata
+- Delete: Remove file and free space
+- Truncate: Reduce file size to zero, keep attributes
+- Append: Add data at end of file
+- Rename: Change file name
+
+File Access Methods:
+1. Sequential Access:
+   - Read/write records in order from beginning to end
+   - Cannot skip records directly
+   - Used for tape drives
+   - Operations: read next, write next, reset
+   - Efficient for processing entire file
+
+2. Direct Access (Random Access):
+   - Can access any record directly without reading previous records
+   - Used for disk storage
+   - Operations: read n, write n, seek to position n
+   - Efficient for database applications
+
+3. Indexed Access:
+   - Uses index to locate records
+   - Index contains pointers to blocks
+   - Fast search capability
+   - Used in database systems
+
+Directory:
+A directory is a container that stores files and other directories (subdirectories). It provides organization and naming structure for files.
+
+Directory Operations:
+- Create directory
+- Delete directory
+- List directory contents
+- Search for file
+- Rename directory
+- Traverse file system
+
+Directory Structure Types:
+1. Single-Level Directory:
+   - All files in one directory
+   - Simple but not practical
+   - Naming conflicts, no grouping
+
+2. Two-Level Directory:
+   - Separate directory for each user
+   - Master File Directory (MFD) contains User File Directories (UFD)
+   - Solves naming problem
+   - No grouping within user directory
+
+3. Tree-Structured Directory:
+   - Hierarchical structure with root directory
+   - Allows subdirectories
+   - Path names: Absolute (from root) or Relative (from current)
+   - Most common structure (Windows, Linux, macOS)
+   - Efficient searching and grouping
+
+4. Acyclic Graph Directory:
+   - Allows sharing of files and directories
+   - Multiple paths to same file (links)
+   - More flexible than tree
+   - Must avoid cycles
+   - Uses links or shortcuts
+
+5. General Graph Directory:
+   - Allows cycles
+   - Most flexible but complex
+   - Requires garbage collection
+   - Risk of infinite loops during traversal
+
+File Allocation Methods:
+Methods to allocate disk space to files
+
+1. Contiguous Allocation:
+   - File occupies set of contiguous blocks on disk
+   - Directory entry: Starting block and length
+   - Advantages: Fast sequential and direct access, Simple to implement
+   - Disadvantages: External fragmentation, File size hard to increase, Requires compaction
+   - Example: ISO images, multimedia files
+
+2. Linked Allocation:
+   - Each file is linked list of disk blocks
+   - Blocks can be scattered anywhere on disk
+   - Each block contains pointer to next block
+   - Directory entry: Pointer to first and last block
+   - Advantages: No external fragmentation, File can grow dynamically, No compaction needed
+   - Disadvantages: Slow direct access, Space overhead for pointers, Reliability (broken link loses rest of file)
+   - Example: FAT file system
+
+3. Indexed Allocation:
+   - All pointers to file blocks stored in index block
+   - Directory entry: Address of index block
+   - Index block contains array of disk block addresses
+   - Advantages: Supports direct access, No external fragmentation
+   - Disadvantages: Overhead of index block, Size limitation (file limited by size of index block)
+   - Solution for large files: Multilevel indexing, Combined scheme
+   - Example: Unix inode
+
+Free Space Management:
+Methods to track available disk blocks
+
+1. Bit Vector (Bitmap):
+   - Each bit represents one disk block (0 = free, 1 = allocated)
+   - Easy to find contiguous blocks
+   - Efficient for small disks
+   - Large space overhead for big disks
+
+2. Linked List:
+   - Link all free blocks together
+   - Free-space list head in disk header
+   - No waste of space
+   - Inefficient to traverse
+
+3. Grouping:
+   - Store addresses of n free blocks in first free block
+   - Last address points to another block with n addresses
+   - Faster than linked list
+
+4. Counting:
+   - Store address of first free block and count of contiguous blocks
+   - Efficient when blocks allocated/freed in groups
+
+Disk Structure:
+- Platter: Circular disk coated with magnetic material
+- Track: Concentric circles on platter
+- Sector: Smallest unit of transfer (typically 512 bytes or 4KB)
+- Cylinder: Set of tracks at same position on all platters
+- Cluster: Group of consecutive sectors (file system allocation unit)
+
+Disk Scheduling Algorithms:
+Determine order of servicing disk I/O requests
+
+1. FCFS (First Come First Serve):
+   - Service requests in order of arrival
+   - Fair but may cause long seek times
+   - No optimization
+
+2. SSTF (Shortest Seek Time First):
+   - Service request closest to current head position
+   - Reduces average seek time
+   - Can cause starvation of far requests
+
+3. SCAN (Elevator Algorithm):
+   - Head moves in one direction servicing requests
+   - Reverses direction at end
+   - Uniform wait time
+   - No starvation
+
+4. C-SCAN (Circular SCAN):
+   - Like SCAN but returns to start without servicing
+   - More uniform wait time than SCAN
+   - Treats cylinders as circular list
+
+5. LOOK and C-LOOK:
+   - Like SCAN and C-SCAN but reverses at last request, not end of disk
+   - More efficient than SCAN/C-SCAN
+
+File System Implementation:
+- Boot Control Block: Information to boot OS from that volume
+- Volume Control Block: Volume details (blocks, free blocks, etc.)
+- Directory Structure: File organization information
+- Per-File FCB (File Control Block): File details and location
+
+Common File Systems:
+- FAT (File Allocation Table): Simple, used in USB drives (FAT16, FAT32, exFAT)
+- NTFS (New Technology File System): Windows default, supports large files, journaling, encryption
+- ext4 (Extended File System): Linux default, journaling, large file support
+- HFS+/APFS: macOS file systems, APFS optimized for SSDs
+- ZFS: Advanced file system with data integrity, snapshots
+- Btrfs: Linux file system with snapshots and compression
+
+File Protection:
+- Access Control Lists (ACL): List of users and their permissions
+- Permission Bits: Read, write, execute for owner, group, others (Unix/Linux)
+- Passwords: File-level password protection
+- Encryption: Encrypt file contents for security
+
+Backup and Recovery:
+- Full Backup: Complete copy of all data
+- Incremental Backup: Only changed files since last backup
+- Differential Backup: Changed files since last full backup
+- RAID: Redundant Array of Independent Disks for fault tolerance and performance
