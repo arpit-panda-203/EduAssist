@@ -1,0 +1,9 @@
+backend/venv/ 
+backend/__pycache__/ 
+**/__pycache__/ 
+*.pyc 
+backend/app/vectorstore/ 
+backend/app/faiss_index/ 
+backend/app/data/ 
+ngrok.exe 
+*.zip 
